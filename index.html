@@ -1,0 +1,4007 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ensemble Learning Masterclass - Part 1</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+.sample-box{
+padding:25px;
+background:#0ea5e9;
+border-radius:15px;
+font-size:22px;
+font-weight:bold;
+animation:floatBox 2s infinite ease-in-out;
+}
+.stack-node{
+background:#f59e0b;
+padding:20px;
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+margin:10px;
+color:#000;
+animation:stackPulse 2s infinite;
+}
+
+.meta{
+background:#8b5cf6;
+color:white;
+}
+
+.final{
+background:#22c55e;
+color:white;
+}
+
+.stack-arrow{
+font-size:32px;
+font-weight:bold;
+margin:15px;
+}
+
+.stack-flow{
+background:#334155;
+padding:18px;
+border-radius:12px;
+margin:10px auto;
+max-width:300px;
+font-weight:bold;
+}
+
+.stack-flow.success{
+background:#16a34a;
+}
+
+@keyframes stackPulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+@keyframes floatBox{
+0%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+100%{transform:translateY(0);}
+}
+:root{
+--primary:#00d4ff;
+--secondary:#7c3aed;
+--dark:#0f172a;
+--card:#1e293b;
+--light:#f8fafc;
+}
+
+body{
+background:linear-gradient(135deg,#020617,#0f172a,#1e293b);
+color:white;
+font-family:'Segoe UI',sans-serif;
+overflow-x:hidden;
+}
+
+.navbar{
+background:rgba(0,0,0,.3);
+backdrop-filter:blur(10px);
+}
+
+.hero{
+padding:120px 0;
+}
+
+.hero h1{
+font-size:4rem;
+font-weight:800;
+background:linear-gradient(to right,#00d4ff,#7c3aed);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.glass{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.1);
+border-radius:20px;
+padding:25px;
+transition:.4s;
+height:100%;
+}
+.boost-node{
+background:#ef4444;
+padding:20px;
+border-radius:15px;
+font-weight:bold;
+font-size:20px;
+margin:15px;
+animation:pulseBoost 2s infinite;
+}
+
+.boost-arrow{
+font-size:28px;
+font-weight:bold;
+margin:10px;
+}
+
+@keyframes pulseBoost{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+.glass:hover{
+transform:translateY(-10px);
+box-shadow:0 0 25px rgba(0,212,255,.4);
+}
+
+.section-title{
+font-size:3rem;
+font-weight:800;
+margin-bottom:20px;
+text-align:center;
+}
+
+.section-sub{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:50px;
+}
+
+.icon-box{
+font-size:50px;
+color:var(--primary);
+margin-bottom:15px;
+}
+
+.vote-box{
+padding:20px;
+border-radius:15px;
+text-align:center;
+font-size:22px;
+font-weight:700;
+margin:10px;
+}
+
+.pass{
+background:#10b981;
+}
+
+.fail{
+background:#ef4444;
+}
+
+.arch-node{
+padding:20px;
+background:#0ea5e9;
+border-radius:15px;
+font-weight:bold;
+margin:10px;
+text-align:center;
+}
+
+.arrow{
+font-size:40px;
+text-align:center;
+margin:10px;
+}
+
+.quiz-option{
+background:#334155;
+padding:15px;
+margin-bottom:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.quiz-option:hover{
+background:#0ea5e9;
+}
+
+footer{
+padding:50px 0;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+<div class="container">
+<a class="navbar-brand fw-bold" href="#">
+Ensemble Learning Masterclass
+</a>
+</div>
+</nav>
+
+<section class="hero">
+<div class="container">
+
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<span class="badge bg-info text-dark p-2">
+PART 1 • INTRODUCTION
+</span>
+
+<h1 class="mt-4">
+Ensemble Learning Masterclass
+</h1>
+
+<p class="lead mt-4">
+Learn how multiple machine learning models work together
+to create highly accurate AI systems used by Netflix,
+Amazon, Google, Healthcare, Banking and Research.
+</p>
+
+<button class="btn btn-info btn-lg mt-3">
+Start Learning
+</button>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png"
+width="350">
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+What is Ensemble Learning?
+</h2>
+
+<p class="section-sub">
+Combining multiple models to create one powerful model.
+</p>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="glass">
+
+<div class="icon-box">
+<i class="fas fa-tree"></i>
+</div>
+
+<h4>Single Model</h4>
+
+<p>
+One decision tree may make mistakes due to bias or variance.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="glass">
+
+<div class="icon-box">
+<i class="fas fa-users"></i>
+</div>
+
+<h4>Multiple Models</h4>
+
+<p>
+Many models learn different patterns from the same data.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="glass">
+
+<div class="icon-box">
+<i class="fas fa-brain"></i>
+</div>
+
+<h4>Ensemble Model</h4>
+
+<p>
+Combines outputs to improve accuracy and stability.
+</p>
+
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Why Single Models Fail?
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="glass">
+
+<h3>Underfitting</h3>
+
+<p>
+High Bias
+<br>
+Low Variance
+</p>
+
+<p>
+Model is too simple to learn patterns.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="glass">
+
+<h3>Balanced Model</h3>
+
+<p>
+Optimal Bias
+<br>
+Optimal Variance
+</p>
+
+<p>
+Generalizes well on unseen data.
+</p>
+
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="glass">
+
+<h3>Overfitting</h3>
+
+<p>
+Low Bias
+<br>
+High Variance
+</p>
+
+<p>
+Memorizes training data and fails on testing data.
+</p>
+
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Bias vs Variance Visualization
+</h2>
+
+<canvas id="biasChart"></canvas>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Wisdom of Crowd Concept
+</h2>
+
+<p class="section-sub">
+Many average decisions combine into one strong decision.
+</p>
+
+<div class="row text-center">
+
+<div class="col">
+<div class="vote-box pass">
+PASS
+</div>
+</div>
+
+<div class="col">
+<div class="vote-box pass">
+PASS
+</div>
+</div>
+
+<div class="col">
+<div class="vote-box fail">
+FAIL
+</div>
+</div>
+
+<div class="col">
+<div class="vote-box pass">
+PASS
+</div>
+</div>
+
+</div>
+
+<div class="text-center mt-4">
+
+<h1 class="text-info">
+FINAL RESULT = PASS
+</h1>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Ensemble Architecture
+</h2>
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8 text-center">
+
+<div class="arch-node">
+Dataset
+</div>
+
+<div class="arrow">
+↓
+</div>
+
+<div class="row">
+
+<div class="col">
+<div class="arch-node">
+Model 1
+</div>
+</div>
+
+<div class="col">
+<div class="arch-node">
+Model 2
+</div>
+</div>
+
+<div class="col">
+<div class="arch-node">
+Model 3
+</div>
+</div>
+
+</div>
+
+<div class="arrow">
+↓
+</div>
+
+<div class="arch-node bg-success">
+Ensemble Layer
+</div>
+
+<div class="arrow">
+↓
+</div>
+
+<div class="arch-node bg-warning text-dark">
+Final Prediction
+</div>
+
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Interactive Voting Simulator
+</h2>
+
+<div class="text-center">
+
+<button class="btn btn-success m-2"
+onclick="addPass()">
+PASS Vote </button>
+
+<button class="btn btn-danger m-2"
+onclick="addFail()">
+FAIL Vote </button>
+
+<h3 class="mt-4">
+Pass Votes :
+<span id="passCount">0</span>
+</h3>
+
+<h3>
+Fail Votes :
+<span id="failCount">0</span>
+</h3>
+
+<h2 class="text-info mt-3" id="result">
+Waiting for Votes...
+</h2>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Real Life Applications
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="glass">
+<h4>Netflix</h4>
+<p>Movie Recommendation</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+<h4>Amazon</h4>
+<p>Product Recommendation</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+<h4>Healthcare</h4>
+<p>Disease Prediction</p>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+<h4>Banking</h4>
+<p>Fraud Detection</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container">
+
+<h2 class="section-title">
+Mini Quiz
+</h2>
+
+<div class="glass">
+
+<h4>
+What is Ensemble Learning?
+</h4>
+
+<div class="quiz-option"
+onclick="quiz(false)">
+A Single Model
+</div>
+
+<div class="quiz-option"
+onclick="quiz(true)">
+Combining Multiple Models
+</div>
+
+<div class="quiz-option"
+onclick="quiz(false)">
+Data Cleaning
+</div>
+
+<div class="quiz-option"
+onclick="quiz(false)">
+Feature Scaling
+</div>
+
+<h3 class="mt-3" id="quizResult">
+</h3>
+
+</div>
+
+</div>
+</section>
+
+<section class="py-5">
+<div class="container text-center">
+
+<h1 class="display-4 fw-bold text-info">
+PART 2 COMING NEXT
+</h1>
+
+<h3 class="mt-4">
+Bagging (Bootstrap Aggregating)
+</h3>
+
+<div class="row mt-5">
+
+<div class="col-md-3">
+<div class="glass">
+Bootstrap Sampling
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+Random Forest
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+Parallel Learning
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+Interactive Demo
+</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<footer>
+
+<h4>
+Ensemble Learning Masterclass
+</h4>
+
+<p>
+Part 1 Completed Successfully
+</p>
+
+</footer>
+<!-- ========================================= -->
+<!-- PART 2 : BAGGING -->
+<!-- ========================================= -->
+
+<section id="part2" class="py-5">
+
+<div class="container">
+
+<div class="text-center mb-5">
+
+<span class="badge bg-success px-4 py-2 fs-6">
+PART 2
+</span>
+
+<h1 class="display-4 fw-bold mt-3">
+Bagging (Bootstrap Aggregating)
+</h1>
+
+<p class="lead text-light">
+Learn how Random Forest uses multiple Decision Trees
+to reduce overfitting and improve accuracy.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHAT IS BAGGING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+What is Bagging?
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h3>Bootstrap</h3>
+
+<p>
+Random sampling with replacement from the original dataset.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h3>Multiple Models</h3>
+
+<p>
+Each tree learns from a different dataset sample.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h3>Aggregation</h3>
+
+<p>
+Combine predictions using voting or averaging.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY BAGGING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Why Do We Need Bagging?
+</h2>
+
+<div class="glass">
+
+<h4>Problem with Decision Trees</h4>
+
+<p>
+Decision Trees are highly sensitive to data changes.
+A small change in data may create a completely different tree.
+This leads to:
+</p>
+
+<ul>
+<li>High Variance</li>
+<li>Overfitting</li>
+<li>Unstable Predictions</li>
+</ul>
+
+<p>
+Bagging solves this by combining many trees.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOTSTRAP SAMPLING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Bootstrap Sampling
+</h2>
+
+<p class="text-center mb-5">
+Sampling With Replacement
+</p>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="glass text-center">
+
+<h4>Original Data</h4>
+
+<h2>1</h2>
+<h2>2</h2>
+<h2>3</h2>
+<h2>4</h2>
+<h2>5</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass text-center">
+
+<h4>Sample 1</h4>
+
+<h2>1</h2>
+<h2>2</h2>
+<h2>2</h2>
+<h2>4</h2>
+<h2>5</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass text-center">
+
+<h4>Sample 2</h4>
+
+<h2>2</h2>
+<h2>3</h2>
+<h2>3</h2>
+<h2>4</h2>
+<h2>5</h2>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass text-center">
+
+<h4>Sample 3</h4>
+
+<h2>1</h2>
+<h2>1</h2>
+<h2>2</h2>
+<h2>4</h2>
+<h2>5</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ANIMATION -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Animated Bootstrap Process
+</h2>
+
+<div class="glass text-center">
+
+<div class="row">
+
+<div class="col">
+
+<div class="sample-box">
+Dataset
+</div>
+
+</div>
+
+<div class="col">
+
+<div class="sample-box">
+Tree 1
+</div>
+
+</div>
+
+<div class="col">
+
+<div class="sample-box">
+Tree 2
+</div>
+
+</div>
+
+<div class="col">
+
+<div class="sample-box">
+Tree 3
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RANDOM FOREST -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Random Forest
+</h2>
+
+<div class="glass">
+
+<h3>
+Most Popular Bagging Algorithm
+</h3>
+
+<p>
+Random Forest creates hundreds of Decision Trees.
+Each tree receives:
+</p>
+
+<ul>
+<li>Different bootstrap samples</li>
+<li>Different random features</li>
+<li>Independent learning process</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- RF ARCHITECTURE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Random Forest Architecture
+</h2>
+
+<div class="text-center">
+
+<div class="arch-node">
+Dataset
+</div>
+
+<div class="arrow">
+↓
+</div>
+
+<div class="row">
+
+<div class="col">
+<div class="arch-node">
+Tree 1
+</div>
+</div>
+
+<div class="col">
+<div class="arch-node">
+Tree 2
+</div>
+</div>
+
+<div class="col">
+<div class="arch-node">
+Tree 3
+</div>
+</div>
+
+<div class="col">
+<div class="arch-node">
+Tree 4
+</div>
+</div>
+
+</div>
+
+<div class="arrow">
+↓
+</div>
+
+<div class="arch-node bg-success">
+Majority Voting
+</div>
+
+<div class="arrow">
+↓
+</div>
+
+<div class="arch-node bg-warning text-dark">
+Final Prediction
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STUDENT EXAMPLE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Student Exam Example
+</h2>
+
+<div class="glass">
+
+<table class="table table-dark table-bordered">
+
+<tr>
+<th>Tree</th>
+<th>Prediction</th>
+</tr>
+
+<tr>
+<td>Tree 1</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Tree 2</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Tree 3</td>
+<td>Fail</td>
+</tr>
+
+<tr>
+<td>Tree 4</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Tree 5</td>
+<td>Pass</td>
+</tr>
+
+</table>
+
+<h3 class="text-success">
+Final Prediction = PASS
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CRICKET EXAMPLE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Cricket Team Example
+</h2>
+
+<div class="glass">
+
+<p>
+
+Imagine selecting the Best Player of the Match.
+
+</p>
+
+<table class="table table-dark">
+
+<tr>
+<th>Selector</th>
+<th>Vote</th>
+</tr>
+
+<tr>
+<td>Coach</td>
+<td>Virat</td>
+</tr>
+
+<tr>
+<td>Captain</td>
+<td>Virat</td>
+</tr>
+
+<tr>
+<td>Analyst</td>
+<td>Rohit</td>
+</tr>
+
+<tr>
+<td>Manager</td>
+<td>Virat</td>
+</tr>
+
+<tr>
+<td>Audience</td>
+<td>Virat</td>
+</tr>
+
+</table>
+
+<h3 class="text-info">
+Majority Winner = Virat
+</h3>
+
+<p>
+This is exactly how Bagging works.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MATHS -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Mathematics Behind Bagging
+</h2>
+
+<div class="glass">
+
+<h4>Classification</h4>
+
+<p>
+Majority Voting
+</p>
+
+<h3>
+ŷ = Mode(T₁,T₂,T₃,...,Tₙ)
+</h3>
+
+<hr>
+
+<h4>Regression</h4>
+
+<p>
+Average Prediction
+</p>
+
+<h3>
+ŷ = (T₁ + T₂ + T₃ + ... + Tₙ) / n
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ADVANTAGES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Advantages of Bagging
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Reduce Variance</h4>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Less Overfitting</h4>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Stable Models</h4>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Parallel Training</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DISADVANTAGES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Disadvantages of Bagging
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h4>Large Memory Usage</h4>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h4>Many Models to Store</h4>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h4>Less Interpretability</h4>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTERACTIVE DEMO -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Random Forest Voting Simulator
+</h2>
+
+<div class="glass text-center">
+
+<button class="btn btn-success m-2"
+onclick="rfVote('Pass')">
+Tree Votes PASS
+</button>
+
+<button class="btn btn-danger m-2"
+onclick="rfVote('Fail')">
+Tree Votes FAIL
+</button>
+
+<h3 class="mt-4">
+Pass Votes :
+<span id="rfPass">0</span>
+</h3>
+
+<h3>
+Fail Votes :
+<span id="rfFail">0</span>
+</h3>
+
+<h1 class="mt-4 text-info"
+id="rfResult">
+Waiting...
+</h1>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Part 2 Quiz
+</h2>
+
+<div class="glass">
+
+<h4>
+Which algorithm is the most popular Bagging algorithm?
+</h4>
+
+<button class="btn btn-outline-light m-2"
+onclick="rfQuiz(false)">
+XGBoost
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="rfQuiz(true)">
+Random Forest
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="rfQuiz(false)">
+AdaBoost
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="rfQuiz(false)">
+CatBoost
+</button>
+
+<h3 id="rfQuizResult" class="mt-3"></h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NEXT -->
+
+<section class="py-5">
+
+<div class="container text-center">
+
+<h1 class="display-4 text-warning">
+PART 3 COMING NEXT
+</h1>
+
+<h2>
+Boosting
+</h2>
+
+<p class="lead">
+AdaBoost • Gradient Boosting • XGBoost • LightGBM • CatBoost
+</p>
+
+</div>
+
+</section>
+<!-- ====================================== -->
+<!-- PART 3 : BOOSTING -->
+<!-- ====================================== -->
+
+<section id="part3" class="py-5">
+
+<div class="container">
+
+<div class="text-center">
+
+<span class="badge bg-danger px-4 py-2 fs-6">
+PART 3
+</span>
+
+<h1 class="display-3 fw-bold mt-3">
+Boosting Algorithms
+</h1>
+
+<p class="lead">
+Turning Weak Learners into Powerful AI Models
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHAT IS BOOSTING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+What is Boosting?
+</h2>
+
+<div class="glass">
+
+<p>
+
+Boosting is an Ensemble Learning technique where
+multiple models are trained sequentially.
+
+Each new model focuses on correcting the mistakes
+made by the previous model.
+
+</p>
+
+<h4 class="mt-4">
+Key Idea
+</h4>
+
+<p>
+
+Learn from Errors.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- SEQUENTIAL LEARNING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Sequential Learning
+</h2>
+
+<div class="text-center">
+
+<div class="boost-node">
+Tree 1
+</div>
+
+<div class="boost-arrow">
+↓ Error
+</div>
+
+<div class="boost-node">
+Tree 2
+</div>
+
+<div class="boost-arrow">
+↓ Error
+</div>
+
+<div class="boost-node">
+Tree 3
+</div>
+
+<div class="boost-arrow">
+↓ Error
+</div>
+
+<div class="boost-node bg-success">
+Final Prediction
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BAGGING VS BOOSTING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Bagging vs Boosting
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+
+<div class="glass">
+
+<h3>Bagging</h3>
+
+<ul>
+<li>Parallel Training</li>
+<li>Independent Trees</li>
+<li>Voting</li>
+<li>Reduces Variance</li>
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="glass">
+
+<h3>Boosting</h3>
+
+<ul>
+<li>Sequential Training</li>
+<li>Error Correction</li>
+<li>Weighted Learning</li>
+<li>Reduces Bias</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WEAK LEARNERS -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Weak Learners
+</h2>
+
+<div class="glass">
+
+<p>
+
+A weak learner performs slightly better than random guessing.
+
+Example:
+
+Decision Stump
+
+</p>
+
+<div class="text-center">
+
+<div class="boost-node">
+Study Hours > 5 ?
+</div>
+
+</div>
+
+<p class="mt-4">
+
+Single stump may achieve 55% accuracy.
+
+Boosting combines hundreds of weak learners.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ERROR CORRECTION -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Error Correction Concept
+</h2>
+
+<div class="glass">
+
+<table class="table table-dark">
+
+<tr>
+<th>Student</th>
+<th>Actual</th>
+<th>Prediction</th>
+</tr>
+
+<tr>
+<td>A</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>B</td>
+<td>Fail</td>
+<td>Pass ❌</td>
+</tr>
+
+<tr>
+<td>C</td>
+<td>Pass</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>D</td>
+<td>Fail</td>
+<td>Pass ❌</td>
+</tr>
+
+</table>
+
+<p>
+
+Tree 2 will focus more on B and D.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ADABOOST -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+AdaBoost
+</h2>
+
+<div class="glass">
+
+<h4>
+Adaptive Boosting
+</h4>
+
+<p>
+
+Incorrect samples receive higher weights.
+
+Correct samples receive lower weights.
+
+</p>
+
+<h4>
+Model Weight Formula
+</h4>
+
+<h3 class="text-info">
+
+α = ½ log((1-error)/error)
+
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WEIGHT UPDATE EXAMPLE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Weight Update Example
+</h2>
+
+<div class="glass">
+
+<table class="table table-dark">
+
+<tr>
+<th>Student</th>
+<th>Initial Weight</th>
+<th>Prediction</th>
+<th>Updated Weight</th>
+</tr>
+
+<tr>
+<td>A</td>
+<td>0.10</td>
+<td>Correct</td>
+<td>0.05</td>
+</tr>
+
+<tr>
+<td>B</td>
+<td>0.10</td>
+<td>Wrong</td>
+<td>0.30</td>
+</tr>
+
+<tr>
+<td>C</td>
+<td>0.10</td>
+<td>Correct</td>
+<td>0.05</td>
+</tr>
+
+<tr>
+<td>D</td>
+<td>0.10</td>
+<td>Wrong</td>
+<td>0.30</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GRADIENT BOOSTING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Gradient Boosting
+</h2>
+
+<div class="glass">
+
+<p>
+
+Instead of learning data directly,
+
+Gradient Boosting learns residual errors.
+
+</p>
+
+<h4>
+Residual Formula
+</h4>
+
+<h3 class="text-warning">
+
+Residual = Actual − Predicted
+
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NUMERICAL EXAMPLE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Gradient Boosting Example
+</h2>
+
+<div class="glass">
+
+<table class="table table-dark">
+
+<tr>
+<th>Actual</th>
+<th>Predicted</th>
+<th>Residual</th>
+</tr>
+
+<tr>
+<td>100</td>
+<td>90</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>150</td>
+<td>130</td>
+<td>20</td>
+</tr>
+
+<tr>
+<td>200</td>
+<td>180</td>
+<td>20</td>
+</tr>
+
+</table>
+
+<p>
+
+Next tree learns:
+
+10,20,20
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- XGBOOST -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+XGBoost
+</h2>
+
+<div class="glass">
+
+<h4>
+Extreme Gradient Boosting
+</h4>
+
+<ul>
+
+<li>Regularization</li>
+
+<li>Pruning</li>
+
+<li>Parallel Processing</li>
+
+<li>Missing Value Handling</li>
+
+<li>Industry Standard</li>
+
+</ul>
+
+<h4>
+Objective Function
+</h4>
+
+<h3 class="text-info">
+
+Loss + Regularization
+
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LIGHTGBM -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+LightGBM
+</h2>
+
+<div class="glass">
+
+<p>
+
+Developed by Microsoft.
+
+Uses Histogram Based Learning.
+
+</p>
+
+<div class="row">
+
+<div class="col">
+
+<div class="boost-node">
+
+Level Wise
+
+</div>
+
+</div>
+
+<div class="col">
+
+<div class="boost-node bg-success">
+
+Leaf Wise
+
+</div>
+
+</div>
+
+</div>
+
+<p class="mt-4">
+
+Leaf Wise Growth = Faster Training
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CATBOOST -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+CatBoost
+</h2>
+
+<div class="glass">
+
+<p>
+
+Designed for categorical features.
+
+</p>
+
+<table class="table table-dark">
+
+<tr>
+<th>Gender</th>
+<th>Target</th>
+</tr>
+
+<tr>
+<td>Male</td>
+<td>1</td>
+</tr>
+
+<tr>
+<td>Female</td>
+<td>0</td>
+</tr>
+
+</table>
+
+<p>
+
+No One-Hot Encoding Required.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BOOSTING FLOW -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Boosting Workflow
+</h2>
+
+<div class="glass text-center">
+
+<div class="boost-node">
+Tree 1
+</div>
+
+↓
+
+<div class="boost-node">
+Correct Mistakes
+</div>
+
+↓
+
+<div class="boost-node">
+Tree 2
+</div>
+
+↓
+
+<div class="boost-node">
+Correct More Mistakes
+</div>
+
+↓
+
+<div class="boost-node bg-success">
+Final Strong Model
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTERACTIVE BOOSTING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Interactive Boosting Demo
+</h2>
+
+<div class="glass text-center">
+
+<button class="btn btn-danger"
+onclick="runBoosting()">
+
+Run Boosting
+
+</button>
+
+<h2 class="mt-4" id="boostOutput">
+
+Waiting...
+
+</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ADVANTAGES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Advantages
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+
+<div class="glass">
+
+High Accuracy
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+Reduces Bias
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+Industry Standard
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+Wins Competitions
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DISADVANTAGES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Disadvantages
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="glass">
+
+Training is Slower
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+Hyperparameter Tuning Required
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+Can Overfit
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Boosting Quiz
+</h2>
+
+<div class="glass text-center">
+
+<h4>
+
+Which algorithm is currently most popular in industry?
+
+</h4>
+
+<button class="btn btn-outline-light m-2"
+onclick="boostQuiz(false)">
+Random Forest
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="boostQuiz(true)">
+XGBoost
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="boostQuiz(false)">
+KNN
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="boostQuiz(false)">
+Naive Bayes
+</button>
+
+<h3 id="boostQuizResult"
+class="mt-4">
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NEXT -->
+
+<section class="py-5">
+
+<div class="container text-center">
+
+<h1 class="display-4 text-warning">
+
+PART 4 COMING NEXT
+
+</h1>
+
+<h2>
+
+Stacking Ensembles
+
+</h2>
+
+<p>
+
+Meta Learners • Hybrid Models • Advanced Ensembles
+
+</p>
+
+</div>
+
+</section>
+<!-- ====================================== -->
+<!-- PART 4 : STACKING ENSEMBLES -->
+<!-- ====================================== -->
+
+<section id="part4" class="py-5">
+
+<div class="container">
+
+<div class="text-center">
+
+<span class="badge bg-warning text-dark px-4 py-2 fs-6">
+PART 4
+</span>
+
+<h1 class="display-3 fw-bold mt-3">
+Stacking Ensembles
+</h1>
+
+<p class="lead">
+Combining Different Algorithms Using Meta Learning
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTRODUCTION -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+What is Stacking?
+</h2>
+
+<div class="glass">
+
+<p>
+
+Stacking is an Ensemble Learning technique where multiple
+machine learning algorithms are trained first, and then
+another model called a Meta Learner learns from their outputs.
+
+</p>
+
+<p>
+
+Instead of voting, a Meta Model learns which model
+should be trusted more.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ARCHITECTURE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Stacking Architecture
+</h2>
+
+<div class="glass text-center">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="stack-node">
+Random Forest
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stack-node">
+SVM
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="stack-node">
+Logistic Regression
+</div>
+
+</div>
+
+</div>
+
+<div class="stack-arrow">
+↓
+</div>
+
+<div class="stack-node meta">
+
+Meta Learner
+
+</div>
+
+<div class="stack-arrow">
+↓
+</div>
+
+<div class="stack-node final">
+
+Final Prediction
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- WHY STACKING -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Why Stacking Works?
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h4>Random Forest</h4>
+
+<p>
+Good at handling non-linear patterns.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h4>SVM</h4>
+
+<p>
+Excellent decision boundaries.
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+<h4>Logistic Regression</h4>
+
+<p>
+Simple and interpretable.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- LEVELS -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Level 0 and Level 1 Models
+</h2>
+
+<div class="row">
+
+<div class="col-md-6">
+
+<div class="glass">
+
+<h3>
+Level 0 Models
+</h3>
+
+<ul>
+
+<li>Random Forest</li>
+<li>XGBoost</li>
+<li>SVM</li>
+<li>KNN</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-md-6">
+
+<div class="glass">
+
+<h3>
+Level 1 Model
+</h3>
+
+<ul>
+
+<li>Logistic Regression</li>
+<li>XGBoost</li>
+<li>Neural Network</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- EXAMPLE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Student Exam Prediction Example
+</h2>
+
+<div class="glass">
+
+<table class="table table-dark table-bordered">
+
+<tr>
+<th>Model</th>
+<th>Prediction</th>
+</tr>
+
+<tr>
+<td>Random Forest</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>SVM</td>
+<td>Pass</td>
+</tr>
+
+<tr>
+<td>Logistic Regression</td>
+<td>Fail</td>
+</tr>
+
+</table>
+
+<h4 class="mt-4">
+
+Meta Learner receives:
+
+</h4>
+
+<div class="alert alert-info">
+
+[Pass, Pass, Fail]
+
+</div>
+
+<p>
+
+Meta Learner learns from previous training and predicts:
+
+</p>
+
+<h3 class="text-success">
+PASS
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- META FEATURES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Meta Feature Generation
+</h2>
+
+<div class="glass">
+
+<p>
+
+Original Features:
+
+</p>
+
+<div class="alert alert-secondary">
+
+Study Hours, Attendance, Previous Marks
+
+</div>
+
+<p>
+
+Base Model Outputs:
+
+</p>
+
+<div class="alert alert-primary">
+
+RF = 0.92
+
+SVM = 0.85
+
+LR = 0.71
+
+</div>
+
+<p>
+
+New Meta Dataset:
+
+</p>
+
+<div class="alert alert-success">
+
+[0.92, 0.85, 0.71]
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STACKING FLOW -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Complete Stacking Workflow
+</h2>
+
+<div class="glass text-center">
+
+<div class="stack-flow">
+
+Dataset
+
+</div>
+
+↓
+
+<div class="stack-flow">
+
+Base Models
+
+</div>
+
+↓
+
+<div class="stack-flow">
+
+Predictions
+
+</div>
+
+↓
+
+<div class="stack-flow">
+
+Meta Features
+
+</div>
+
+↓
+
+<div class="stack-flow">
+
+Meta Learner
+
+</div>
+
+↓
+
+<div class="stack-flow success">
+
+Final Prediction
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTERACTIVE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Interactive Stacking Simulator
+</h2>
+
+<div class="glass text-center">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<select class="form-select"
+id="rf">
+
+<option>Pass</option>
+<option>Fail</option>
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<select class="form-select"
+id="svm">
+
+<option>Pass</option>
+<option>Fail</option>
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<select class="form-select"
+id="lr">
+
+<option>Pass</option>
+<option>Fail</option>
+
+</select>
+
+</div>
+
+</div>
+
+<button class="btn btn-warning mt-4"
+onclick="stackPredict()">
+
+Run Meta Learner
+
+</button>
+
+<h2 class="mt-4 text-info"
+id="stackResult">
+
+Waiting...
+
+</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- REAL WORLD -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Real World Applications
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Healthcare</h4>
+
+Disease Diagnosis
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Finance</h4>
+
+Credit Risk Analysis
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>E-Commerce</h4>
+
+Recommendations
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Cybersecurity</h4>
+
+Intrusion Detection
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ADVANTAGES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Advantages
+</h2>
+
+<div class="row">
+
+<div class="col-md-3">
+<div class="glass">
+High Accuracy
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+Combines Strengths
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+Better Generalization
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="glass">
+Research Friendly
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DISADVANTAGES -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Disadvantages
+</h2>
+
+<div class="row">
+
+<div class="col-md-4">
+
+<div class="glass">
+
+High Complexity
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+Slower Training
+
+</div>
+
+</div>
+
+<div class="col-md-4">
+
+<div class="glass">
+
+Harder Interpretation
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Stacking Quiz
+</h2>
+
+<div class="glass text-center">
+
+<h4>
+
+What combines outputs of base models?
+
+</h4>
+
+<button class="btn btn-outline-light m-2"
+onclick="stackQuiz(false)">
+Random Forest
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="stackQuiz(true)">
+Meta Learner
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="stackQuiz(false)">
+KNN
+</button>
+
+<button class="btn btn-outline-light m-2"
+onclick="stackQuiz(false)">
+Decision Tree
+</button>
+
+<h3 id="stackQuizResult"
+class="mt-4">
+</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- NEXT PART -->
+
+<section class="py-5">
+
+<div class="container text-center">
+
+<h1 class="display-4 text-warning">
+
+PART 5 COMING NEXT
+
+</h1>
+
+<h2>
+
+Bagging vs Boosting vs Stacking
+
+</h2>
+
+<p>
+
+Industry Dashboard • Comparison Charts • Interview Questions
+
+</p>
+
+</div>
+
+</section>
+<!-- ====================================== -->
+<!-- PART 5 : COMPARISON DASHBOARD -->
+<!-- ====================================== -->
+
+<section id="part5" class="py-5">
+
+<div class="container">
+
+<div class="text-center">
+
+<span class="badge bg-success px-4 py-2 fs-6">
+PART 5
+</span>
+
+<h1 class="display-2 fw-bold mt-3">
+Ensemble Learning Dashboard
+</h1>
+
+<p class="lead">
+Final Revision • Comparison • Interview Preparation • Certification Quiz
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COURSE JOURNEY -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Your Ensemble Learning Journey
+</h2>
+
+<div class="glass">
+
+<div class="journey">
+
+<div class="journey-node complete">
+Part 1
+<br>
+Introduction
+</div>
+
+↓
+
+<div class="journey-node complete">
+Part 2
+<br>
+Bagging
+</div>
+
+↓
+
+<div class="journey-node complete">
+Part 3
+<br>
+Boosting
+</div>
+
+↓
+
+<div class="journey-node complete">
+Part 4
+<br>
+Stacking
+</div>
+
+↓
+
+<div class="journey-node active">
+Part 5
+<br>
+Mastery
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COMPARISON TABLE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Bagging vs Boosting vs Stacking
+</h2>
+
+<div class="glass table-responsive">
+
+<table class="table table-dark table-bordered">
+
+<tr>
+
+<th>Feature</th>
+
+<th>Bagging</th>
+
+<th>Boosting</th>
+
+<th>Stacking</th>
+
+</tr>
+
+<tr>
+
+<td>Training Style</td>
+
+<td>Parallel</td>
+
+<td>Sequential</td>
+
+<td>Multi-Level</td>
+
+</tr>
+
+<tr>
+
+<td>Main Goal</td>
+
+<td>Reduce Variance</td>
+
+<td>Reduce Bias</td>
+
+<td>Improve Accuracy</td>
+
+</tr>
+
+<tr>
+
+<td>Base Models</td>
+
+<td>Independent</td>
+
+<td>Dependent</td>
+
+<td>Different Algorithms</td>
+
+</tr>
+
+<tr>
+
+<td>Speed</td>
+
+<td>Fast</td>
+
+<td>Medium</td>
+
+<td>Slow</td>
+
+</tr>
+
+<tr>
+
+<td>Complexity</td>
+
+<td>Low</td>
+
+<td>Medium</td>
+
+<td>High</td>
+
+</tr>
+
+<tr>
+
+<td>Parallelization</td>
+
+<td>Easy</td>
+
+<td>Difficult</td>
+
+<td>Moderate</td>
+
+</tr>
+
+<tr>
+
+<td>Interpretability</td>
+
+<td>Medium</td>
+
+<td>Low</td>
+
+<td>Low</td>
+
+</tr>
+
+<tr>
+
+<td>Example</td>
+
+<td>Random Forest</td>
+
+<td>XGBoost</td>
+
+<td>Meta Learner</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ALGORITHM COMPARISON -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Algorithm Comparison Dashboard
+</h2>
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+
+<div class="glass algorithm-card">
+
+<h3>Random Forest</h3>
+
+<ul>
+
+<li>Bagging</li>
+<li>Many Trees</li>
+<li>Parallel Training</li>
+<li>Less Overfitting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass algorithm-card">
+
+<h3>AdaBoost</h3>
+
+<ul>
+
+<li>Weighted Samples</li>
+<li>Error Correction</li>
+<li>Sequential Learning</li>
+<li>Simple Boosting</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass algorithm-card">
+
+<h3>XGBoost</h3>
+
+<ul>
+
+<li>Gradient Boosting</li>
+<li>Regularization</li>
+<li>Pruning</li>
+<li>Industry Standard</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass algorithm-card">
+
+<h3>LightGBM</h3>
+
+<ul>
+
+<li>Leaf Wise Growth</li>
+<li>Histogram Learning</li>
+<li>Very Fast</li>
+<li>Large Datasets</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass algorithm-card">
+
+<h3>CatBoost</h3>
+
+<ul>
+
+<li>Categorical Features</li>
+<li>No Encoding Required</li>
+<li>Robust Training</li>
+<li>High Accuracy</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="glass algorithm-card">
+
+<h3>Stacking</h3>
+
+<ul>
+
+<li>Meta Learner</li>
+<li>Hybrid Models</li>
+<li>Research Usage</li>
+<li>Best Performance</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- VISUAL COMPARISON -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Performance Comparison
+</h2>
+
+<div class="glass">
+
+<canvas id="ensembleChart"></canvas>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INDUSTRY USAGE -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Industry Usage
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Finance</h4>
+
+<p>
+Fraud Detection
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Healthcare</h4>
+
+<p>
+Disease Prediction
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>E-Commerce</h4>
+
+<p>
+Recommendation Systems
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="glass">
+
+<h4>Cybersecurity</h4>
+
+<p>
+Threat Detection
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTERVIEW QUESTIONS -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+Top Interview Questions
+</h2>
+
+<div class="accordion" id="faqAccordion">
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button">
+
+Why Random Forest is Bagging?
+
+</button>
+
+</h2>
+
+<div class="accordion-collapse collapse show">
+
+<div class="accordion-body">
+
+Random Forest trains multiple trees independently using bootstrap sampling.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#q2">
+
+Why XGBoost is better?
+
+</button>
+
+</h2>
+
+<div id="q2" class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Regularization, Pruning, Parallel Processing and Gradient Boosting.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button class="accordion-button collapsed"
+data-bs-toggle="collapse"
+data-bs-target="#q3">
+
+Difference between Bagging and Boosting?
+
+</button>
+
+</h2>
+
+<div id="q3" class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Bagging reduces variance while Boosting reduces bias.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FINAL REVISION -->
+
+<section class="py-5">
+
+<div class="container">
+
+<h2 class="section-title">
+One Minute Revision
+</h2>
+
+<div class="glass">
+
+<pre>
+
+Decision Tree
+      ↓
+
+Bagging
+      ↓
+
+Random Forest
+
+-------------------
+
+Boosting
+      ↓
+
+AdaBoost
+      ↓
+
+Gradient Boosting
+      ↓
+
+XGBoost
+      ↓
+
+LightGBM
+      ↓
+
+CatBoost
+
+-------------------
+
+Stacking
+      ↓
+
+Meta Learner
+
+-------------------
+
+Hybrid AI Systems
+
+</pre>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CERTIFICATION QUIZ -->
+
+<section class="py-5">
+
+<div class="container">
+
+
+<div class="glass">
+
+<h4>
+1. Which algorithm belongs to Bagging?
+</h4>
+
+<select class="form-select mb-4" id="q1">
+<option>XGBoost</option>
+<option>Random Forest</option>
+<option>CatBoost</option>
+</select>
+
+<h4>
+2. Which algorithm uses sequential learning?
+</h4>
+
+<select class="form-select mb-4" id="q2quiz">
+<option>Boosting</option>
+<option>KNN</option>
+<option>SVM</option>
+</select>
+
+<h4>
+3. What combines outputs in Stacking?
+</h4>
+
+<select class="form-select mb-4" id="q3quiz">
+<option>Meta Learner</option>
+<option>Decision Tree</option>
+<option>KNN</option>
+</select>
+
+<div class="text-center">
+
+<button class="btn btn-success btn-lg"
+onclick="checkCertificateQuiz()">
+
+Submit Assessment
+
+</button>
+
+</div>
+
+<h2 class="mt-4 text-center"
+id="certificateResult">
+
+</h2>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- COURSE COMPLETION -->
+
+<section class="py-5">
+
+<div class="container">
+
+<div class="glass text-center">
+
+<h1 class="display-3 text-success">
+
+🎓 Congratulations
+
+</h1>
+
+<h3>
+
+You Have Completed
+
+</h3>
+
+<h2>
+
+ENSEMBLE LEARNING MASTERCLASS
+
+</h2>
+
+<p>
+
+Bagging • Boosting • Stacking • Hybrid AI Systems
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+// PERFORMANCE CHART
+
+new Chart(
+document.getElementById("ensembleChart"),
+{
+type:"bar",
+data:{
+labels:[
+"Random Forest",
+"AdaBoost",
+"XGBoost",
+"LightGBM",
+"CatBoost",
+"Stacking"
+],
+datasets:[{
+label:"Performance Score",
+data:[82,84,92,91,90,95]
+}]
+}
+}
+);
+
+function checkCertificateQuiz(){
+
+let score=0;
+
+if(document.getElementById("q1").value==="Random Forest")
+score++;
+
+if(document.getElementById("q2quiz").value==="Boosting")
+score++;
+
+if(document.getElementById("q3quiz").value==="Meta Learner")
+score++;
+
+let result=document.getElementById("certificateResult");
+
+if(score===3){
+
+result.innerHTML=
+"🏆 Excellent! Score : 3/3";
+
+}
+else if(score===2){
+
+result.innerHTML=
+"🥈 Good! Score : 2/3";
+
+}
+else{
+
+result.innerHTML=
+"📚 Please Revise and Try Again";
+
+}
+
+}
+
+</script>
+<script>
+
+function stackPredict(){
+
+let rf=document.getElementById("rf").value;
+let svm=document.getElementById("svm").value;
+let lr=document.getElementById("lr").value;
+
+let pass=0;
+
+if(rf==="Pass") pass++;
+if(svm==="Pass") pass++;
+if(lr==="Pass") pass++;
+
+if(pass>=2){
+
+document.getElementById("stackResult").innerHTML=
+"Meta Learner Prediction : PASS";
+
+}
+else{
+
+document.getElementById("stackResult").innerHTML=
+"Meta Learner Prediction : FAIL";
+
+}
+
+}
+
+function stackQuiz(ans){
+
+if(ans){
+
+document.getElementById("stackQuizResult").innerHTML=
+"✅ Correct! Meta Learner combines predictions.";
+
+}
+else{
+
+document.getElementById("stackQuizResult").innerHTML=
+"❌ Incorrect. Try Again.";
+
+}
+
+}
+
+</script>
+<script>
+
+function runBoosting(){
+
+document.getElementById("boostOutput").innerHTML=
+"Tree 1 → Error Found → Tree 2 → Error Reduced → Tree 3 → Final Prediction ✅";
+
+}
+
+function boostQuiz(ans){
+
+if(ans){
+
+document.getElementById("boostQuizResult").innerHTML=
+"✅ Correct! XGBoost dominates many industry and Kaggle projects.";
+
+}
+else{
+
+document.getElementById("boostQuizResult").innerHTML=
+"❌ Incorrect. Try Again.";
+
+}
+
+}
+
+</script>
+<script>
+
+let rfPassVotes=0;
+let rfFailVotes=0;
+
+function rfVote(vote){
+
+if(vote==="Pass"){
+rfPassVotes++;
+}
+else{
+rfFailVotes++;
+}
+
+document.getElementById("rfPass").innerHTML=rfPassVotes;
+document.getElementById("rfFail").innerHTML=rfFailVotes;
+
+if(rfPassVotes>rfFailVotes){
+document.getElementById("rfResult").innerHTML="PASS";
+}
+else if(rfFailVotes>rfPassVotes){
+document.getElementById("rfResult").innerHTML="FAIL";
+}
+else{
+document.getElementById("rfResult").innerHTML="TIE";
+}
+
+}
+
+function rfQuiz(ans){
+
+if(ans){
+document.getElementById("rfQuizResult").innerHTML=
+"✅ Correct! Random Forest is Bagging.";
+}
+else{
+document.getElementById("rfQuizResult").innerHTML=
+"❌ Incorrect. Try Again.";
+}
+
+}
+
+</script>
+<script>
+
+const ctx=document.getElementById('biasChart');
+
+new Chart(ctx,{
+type:'line',
+data:{
+labels:[
+'Very Low',
+'Low',
+'Medium',
+'High',
+'Very High'
+],
+datasets:[
+{
+label:'Bias',
+data:[95,75,50,25,10]
+},
+{
+label:'Variance',
+data:[10,25,50,75,95]
+}
+]
+}
+});
+
+let pass=0;
+let fail=0;
+
+function addPass(){
+pass++;
+updateResult();
+}
+
+function addFail(){
+fail++;
+updateResult();
+}
+
+function updateResult(){
+
+document.getElementById('passCount').innerHTML=pass;
+document.getElementById('failCount').innerHTML=fail;
+
+if(pass>fail)
+{
+document.getElementById('result').innerHTML='PASS';
+}
+else if(fail>pass)
+{
+document.getElementById('result').innerHTML='FAIL';
+}
+else
+{
+document.getElementById('result').innerHTML='TIE';
+}
+
+}
+
+function quiz(ans){
+
+if(ans)
+{
+document.getElementById('quizResult').innerHTML=
+'✅ Correct Answer';
+}
+else
+{
+document.getElementById('quizResult').innerHTML=
+'❌ Try Again';
+}
+
+}
+
+</script>
+
+</body>
+</html>
